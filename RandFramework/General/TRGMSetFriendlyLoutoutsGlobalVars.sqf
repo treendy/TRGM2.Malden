@@ -1,5 +1,12 @@
 
-switch (AdvancedSettings select ADVSET_FRIENDLY_LOADOUT_IDX) do {
+//Auto-detected faction: the value is the faction class name (a string), see RandFramework\Factions
+TRGM_AutoFriendlyRoleClasses = nil;
+if ((AdvancedSettings select ADVSET_FRIENDLY_LOADOUT_IDX) isEqualType "") then {
+	call compile preprocessFileLineNumbers "RandFramework\Factions\factionInit.sqf";
+	[AdvancedSettings select ADVSET_FRIENDLY_LOADOUT_IDX] call TRGM_Faction_fnc_ApplyFriendly;
+};
+
+switch ([AdvancedSettings select ADVSET_FRIENDLY_LOADOUT_IDX, -1] select ((AdvancedSettings select ADVSET_FRIENDLY_LOADOUT_IDX) isEqualType "")) do {
 	case 1 : {
 		//objects at base are already set in editor, but need to make sure global vars are set still
 	};

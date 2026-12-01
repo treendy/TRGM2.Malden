@@ -2091,12 +2091,12 @@
                 <Korean>5시간 동안 계속</Korean>
             </Key>
             <Key ID="STR_TRGM2_TRGMSetUnitGlobalVars_ScriptsUsed">
-                <Original>RickOShay's Dust Storm Script&lt;br/&gt;Phsyco Revive Script</Original>
-                <English>RickOShay's Dust Storm Script&lt;br/&gt;Phsyco Revive Script</English>
-                <Chinese>RickOShay的沙塵暴腳本&lt;br/&gt;Phsyco的復甦腳本</Chinese>
-                <Chinesesimp>RickOShay的沙尘暴脚本&lt;br/&gt;Phsyco的复苏脚本</Chinesesimp>
-                <Spanish>Script de Tormenta de Arena de RickOShay&lt;br/&gt;Script de Revivir de Phsyco</Spanish>
-                <Korean>RickOShay 의 모래 바람 스크립트&lt;br/&gt;Phsyco 의료 스크립트</Korean>
+                <Original>RickOShay's Dust Storm Script&lt;br/&gt;Phsyco Revive Script&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</Original>
+                <English>RickOShay's Dust Storm Script&lt;br/&gt;Phsyco Revive Script&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</English>
+                <Chinese>RickOShay的沙塵暴腳本&lt;br/&gt;Phsyco的復甦腳本&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</Chinese>
+                <Chinesesimp>RickOShay的沙尘暴脚本&lt;br/&gt;Phsyco的复苏脚本&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</Chinesesimp>
+                <Spanish>Script de Tormenta de Arena de RickOShay&lt;br/&gt;Script de Revivir de Phsyco&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</Spanish>
+                <Korean>RickOShay 의 모래 바람 스크립트&lt;br/&gt;Phsyco 의료 스크립트&lt;br/&gt;Faction auto-detection by Chase (theace0296), from TRGMRedux (GPL-3.0)</Korean>
             </Key>
             <Key ID="STR_TRGM2_TRGMSetUnitGlobalVars_MissionTypeDescriptions1">
                 <Original>This is the default mission type.  There will be one main objective that is occupied by a heavy enemy army.\n\nYou will also have two optional mini missions, these mini missions will either give you intel on the main AO, or will help increase your reputation depending on the mission type.</Original>

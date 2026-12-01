@@ -100,6 +100,34 @@ if (isClass(configFile >> "CfgPatches" >> "UK3CB_BAF_Equipment") &&
 
 };
 
+//Every other faction from the loaded mods, found automatically (RandFramework\Factions, adapted from
+//TRGMRedux by Chase (theace0296), GPL-3.0). The option value is the faction class name, a string, so a
+//saved choice still points at the same faction when the mod list changes. Enemy list: OPFOR first,
+//then Independent, then BLUFOR. Friendly list: BLUFOR first.
+call compile preprocessFileLineNumbers "RandFramework\Factions\factionInit.sqf";
+if (isNil "TRGM_AutoFactionList") then { TRGM_AutoFactionList = call TRGM_Faction_fnc_List; };
+private _sideTags = ["OPFOR", "BLUFOR", "IND"];
+{
+	private _side = _x;
+	{
+		_x params ["_class", "_name", "_factionSide"];
+		if (_factionSide == _side) then {
+			DefaultEnemyFactionArray pushBack _class;
+			DefaultEnemyFactionArrayText pushBack format ["%1 (%2)", _name, _sideTags select _side];
+		};
+	} forEach TRGM_AutoFactionList;
+} forEach [0, 2, 1];
+{
+	private _side = _x;
+	{
+		_x params ["_class", "_name", "_factionSide"];
+		if (_factionSide == _side) then {
+			DefaultFriendlyFactionArray pushBack _class;
+			DefaultFriendlyFactionArrayText pushBack format ["%1 (%2)", _name, _sideTags select _side];
+		};
+	} forEach TRGM_AutoFactionList;
+} forEach [1, 2, 0];
+
 
 //example: AdvancedSettings select ADVSET_ENEMY_FACTIONS_IDX
 ADVSET_VIRTUAL_ARSENAL_IDX = 0;
