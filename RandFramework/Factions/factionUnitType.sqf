@@ -56,6 +56,14 @@ switch (_icon) do {
 			if (_callout == "at soldier") exitWith { call _fnc_atOrAA };
 			if (_callout == "machinegunner") exitWith { "autoriflemen" };
 			if (_callout == "officer") exitWith { "officers" };
+			//the standard role (CfgRoles) as a tie-breaker - only reached when the icon is the plain soldier
+			//icon, because many mod units just inherit "Rifleman" (idea from Darren's 2024 prototype)
+			if (_role == "combatlifesaver") exitWith { "medics" };
+			if (_role == "sapper") exitWith { "explosivespecs" };
+			if (_role == "marksman") exitWith { "snipers" };
+			if (_role == "machinegunner") exitWith { "autoriflemen" };
+			if (_role == "grenadier") exitWith { "grenadiers" };
+			if (_role == "missilespecialist") exitWith { call _fnc_atOrAA };
 			if (["anti-tank","rpg","launcher","javelin","maaws","smaw"] call _fnc_has || {["at","lat","hat","mat"] call _fnc_token}) exitWith { "atsoldiers" };
 			if (["anti-air","stinger","igla","strela"] call _fnc_has || {["aa"] call _fnc_token}) exitWith { "aasoldiers" };
 			if (["grenadier"] call _fnc_has || {["gl"] call _fnc_token}) exitWith { "grenadiers" };

@@ -20,10 +20,21 @@ if (count _data == 0) exitWith {
 	publicVariable "TRGM_AutoFriendlyRoleClasses";
 };
 
+//one uniform variant (editor sub-category) for the whole team, the one most of the faction's soldiers are in
+private _meta = _data getOrDefault ["_meta", createHashMap];
+private _subCounts = createHashMap;
+{ private _s = (_y select 0); _subCounts set [_s, (_subCounts getOrDefault [_s, 0]) + 1]; } forEach _meta;
+private _mainSub = "";
+private _best = 0;
+{ if (_y > _best) then { _best = _y; _mainSub = _x; }; } forEach _subCounts;
+private _fnc_variant = {
+	private _same = _this select { ((_meta getOrDefault [_x, [""]]) select 0) == _mainSub };
+	[_this, _same] select (count _same > 0)
+};
 private _fnc_list = {
 	private _found = [];
 	{ if (count (_data getOrDefault [_x, []]) > 0) exitWith { _found = _data get _x; }; } forEach _this;
-	_found
+	_found call _fnc_variant
 };
 
 //UnitRole names used in mission.sqm / recruits ("Recon" roles use the same soldier as the plain role):
@@ -51,7 +62,8 @@ private _roleKeys = [
 		//..._autorifleman rather than ..._autorifleman_1stcav). Not random, so every player with the
 		//same role gets the same kit.
 		private _named = [];
-		{ private _w = _x; _named = _list select { _w in toLower _x }; if (count _named > 0) exitWith {}; } forEach _words;
+		if (_role == "Rifleman") then { _named = _list select { private _m = _meta getOrDefault [_x, ["","",""]]; (_m select 1) == "rifleman" && {(_m select 2) == "iconman"} }; };
+		if (count _named == 0) then { { private _w = _x; _named = _list select { _w in toLower _x }; if (count _named > 0) exitWith {}; } forEach _words; };
 		if (count _named == 0) then { _named = _list; };
 		private _pick = ([_named, [], {count _x}, "ASCEND"] call BIS_fnc_sortBy) select 0;
 		TRGM_AutoFriendlyRoleClasses pushBack [_role, _pick];
