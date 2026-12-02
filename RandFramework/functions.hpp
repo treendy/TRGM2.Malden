@@ -11,7 +11,8 @@ class TRGM   { // TAG
         class CountSpentPoints {};
         class AddToDirection {}; //Can add degrees to direction to calcuate final direction
         class addPlayerActionPersistent {};
-        class createVehicleCrewSide {}; //crew a vehicle on a given side (not the vehicle config side)
+        class createVehicleCrewSide {};
+        class loadingStep {}; //crew a vehicle on a given side (not the vehicle config side)
     };
 
     class location { // CATEGORY

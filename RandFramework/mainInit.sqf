@@ -475,9 +475,9 @@ if (!isDedicated && _isAdmin) then {
 
 waitUntil {sleep 0.5; bAndSoItBegins};
 
-Private _coreCountSleep = 0.1;
+Private _coreCountSleep = 0; //was 0.1 after each of the ~30 steps, only there to pace the old chat messages
 
-systemChat format["Mission Core: %1", "Init"];
+["Mission Core: Init"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -490,7 +490,7 @@ if (isServer) then {
 	
 };
 
-systemChat format["Mission Core: %1", "GroupManagementSet"];
+["Mission Core: GroupManagementSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 if (!isDedicated) then {
@@ -498,7 +498,7 @@ if (!isDedicated) then {
 	_camera cameraEffect ["Terminate","back"];
 };
 
-systemChat format["Mission Core: %1", "CameraTerminated"];
+["Mission Core: CameraTerminated"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -508,24 +508,24 @@ sleep _coreCountSleep;
 
 call compile preprocessFileLineNumbers "RandFramework\General\TRGMSetDefaultUnitGlobalVars.sqf";
 
-systemChat format["Mission Core: %1", "GlobalVarsSet"];
+["Mission Core: GlobalVarsSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 if (isServer) then {	
 	call compile preprocessFileLineNumbers "RandFramework\General\TRGMSetEnemyUnitGlobalVars.sqf";
-	{systemChat format["Mission Core: %1", "EnemyGlobalVarsSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: EnemyGlobalVarsSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	call compile preprocessFileLineNumbers "RandFramework\General\TRGMSetFriendlyLoutoutsGlobalVars.sqf";
-	{systemChat format["Mission Core: %1", "FriendlyGlobalVarsSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: FriendlyGlobalVarsSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	#include "..\CustomMission\TRGMSetEnemyFaction.sqf"; //if _useCustomEnemyFaction set to true within this sqf, will overright the above enemy faction data
-	{systemChat format["Mission Core: %1", "EnemyFactionSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: EnemyFactionSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 	
 	#include "..\CustomMission\TRGMSetFriendlyLoadouts.sqf"; //as above, but for _useCustomFriendlyLoadouts
-	{systemChat format["Mission Core: %1", "FriendlyLoadoutSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: FriendlyLoadoutSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	/*Fix any changed types	 */
@@ -536,7 +536,7 @@ if (isServer) then {
 	CustomObjectsSet = true;
 	publicVariable "CustomObjectsSet";
 	call compile preprocessFileLineNumbers "RandFramework\setFriendlyObjects.sqf";
-	{systemChat format["Mission Core: %1", "FriendlyObjectsSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: FriendlyObjectsSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 
@@ -586,7 +586,7 @@ if (isServer) then {
 			sleep 3;
 		};
 	};
-	{systemChat format["Mission Core: %1", "EnemyFactionDataProcessed"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: EnemyFactionDataProcessed", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	//CBA without ACE: the ACE setting does not exist and CBA_settings_fnc_get returns nil, which used to
@@ -594,7 +594,7 @@ if (isServer) then {
 	//"save pre-death gear" setting on looks after the kit itself.
 	_isAceRespawnWithGear = isClass (configFile >> "CfgPatches" >> "ace_main") && {(missionNamespace getVariable ["ace_respawn_savePreDeathGear", false]) isEqualTo true};
 	
-	{systemChat format["Mission Core: %1", "savePreDeathGear"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: savePreDeathGear", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 	if (LoadoutData != "" || LoadoutDataDefault != "" || !isNil "TRGM_AutoFriendlyRoleClasses") then {
 		{
@@ -609,7 +609,7 @@ if (isServer) then {
 		} forEach (if (isMultiplayer) then {playableUnits} else {switchableUnits});
 		sleep 1;
 	};
-	{systemChat format["Mission Core: %1", "setLoadout ran"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: setLoadout ran", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	if ([] call TRGM_fnc_isAceLoaded) then {
@@ -632,25 +632,25 @@ if (isServer) then {
 		};
 	}  forEach (if (isMultiplayer) then {playableUnits} else {switchableUnits});
 
-	{systemChat format["Mission Core: %1", "boxCargo set"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: boxCargo set", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 
 };
 
-systemChat format["Mission Core: %1", "PreCustomObjectSet"];
+["Mission Core: PreCustomObjectSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 waitUntil {sleep 0.5; CustomObjectsSet};
 
-systemChat format["Mission Core: %1", "PostCustomObjectSet"];
+["Mission Core: PostCustomObjectSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 //chopper1 is saved in mission.sqm with ~10% ammo: the AI pilot then takes off and flies to a nearby AmmoTruck to rearm (hovers above the base) - fill it up
 if (isServer) then { chopper1 setVehicleAmmo 1; };
 [[chopper1]] call TRGM_fnc_addTransportActions;
 
-systemChat format["Mission Core: %1", "TransportScriptRun"];
+["Mission Core: TransportScriptRun"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 if (iUseRevive > 0) then {
@@ -659,7 +659,7 @@ if (iUseRevive > 0) then {
 	[] call AIS_System_fnc_postInit;
 };
 
-systemChat format["Mission Core: %1", "AIS Script Run"];
+["Mission Core: AIS Script Run"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -672,7 +672,7 @@ if (!isMultiplayer) then {
 	} forEach allUnits;
 };
 
-systemChat format["Mission Core: %1", "DeleteMpOnlyVehicles"];
+["Mission Core: DeleteMpOnlyVehicles"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -680,7 +680,7 @@ player doFollow player;
 
 
 
-systemChat format["Mission Core: %1", "DoFollowRun"];
+["Mission Core: DoFollowRun"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 if (iMissionParamType == 5) then {
@@ -694,12 +694,12 @@ else {
 	call compile preprocessFileLineNumbers  "RandFramework\Campaign\StartMission.sqf";
 
 };
-systemChat format["Mission Core: %1", "InitCampaign/StartMission ran"];
+["Mission Core: InitCampaign/StartMission ran"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 waitUntil {sleep 0.5; MissionLoaded};
 
-systemChat format["Mission Core: %1", "MissionLoaded true"];
+["Mission Core: MissionLoaded true"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 TREND_fnc_CheckBadPoints = {
@@ -798,7 +798,7 @@ TREND_fnc_CheckBadPoints = {
 };
 [] spawn TREND_fnc_CheckBadPoints;
 player addEventHandler ["Respawn", { [] spawn TREND_fnc_CheckBadPoints; }];
-systemChat format["Mission Core: %1", "BadPointsSet"];
+["Mission Core: BadPointsSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -807,7 +807,7 @@ if (isServer) then {
 	{
 		_x setVariable ["DontDelete",true];
 	} forEach nearestObjects [getMarkerPos "mrkHQ", ["all"], 2000];
-	{systemChat format["Mission Core: %1", "DontDeleteSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: DontDeleteSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	if (isMultiplayer && !(iMissionParamType == 5)) then {
@@ -840,7 +840,7 @@ if (isServer) then {
 		[] spawn TREND_fnc_CheckAnyPlayersAlive;
  	};
 
-	 {systemChat format["Mission Core: %1", "NonAliveEndCheckRunning"];} remoteExec ["bis_fnc_call", 0];
+	 ["Mission Core: NonAliveEndCheckRunning", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	
@@ -856,7 +856,7 @@ if (isServer) then {
 
 		} forEach allUnits;
 	};
-	{systemChat format["Mission Core: %1", "NVGStateSet"];} remoteExec ["bis_fnc_call", 0];
+	["Mission Core: NVGStateSet", true] call TRGM_fnc_loadingStep;
 	sleep _coreCountSleep;
 
 	TREND_fnc_PlayBaseRadioEffect = {
@@ -964,12 +964,12 @@ if (isServer) then {
 
 };
 
-systemChat format["Mission Core: %1", "SandStormStateSet"];
+["Mission Core: SandStormStateSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 [[],"RandFramework\animateAnimals.sqf"] remoteExec ["BIS_fnc_execVM",0,true];
 
-systemChat format["Mission Core: %1", "AnimalStateSet"];
+["Mission Core: AnimalStateSet"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
  if (!isDedicated && (player != player)) then {
@@ -981,7 +981,7 @@ sleep _coreCountSleep;
 
 
 
-systemChat format["Mission Core: %1", "CoreFinished"];
+["Mission Core: CoreFinished"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
 
@@ -993,7 +993,7 @@ if (iMissionParamType != 5) then {
 };
 
 
- systemChat format["Mission Core: %1", "RunFlashLightState"];
+ ["Mission Core: RunFlashLightState"] call TRGM_fnc_loadingStep;
 sleep _coreCountSleep;
 
  _iEnemyFlashLightOption = AdvancedSettings select ADVSET_SELECT_ENEMY_FLASHLIGHTS_IDX;

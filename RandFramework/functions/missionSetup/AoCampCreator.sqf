@@ -37,7 +37,7 @@ if (isServer) then {
 		[_flatPos,_flatPos,50,_thisRoadOnly,_thisSide,_thisUnitTypes,_thisAllowBarakade,_thisIsDirectionAwayFromAO,true,FriendlyScoutVehicles,500] execVM "RandFramework\setCheckpoint.sqf";
 	};
 
-	{systemChat "Mission Setup: 5";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 5", true] call TRGM_fnc_loadingStep;
 
 	AOCampPos = _flatPos;
 	_markerFastResponseStart = createMarker ["mrkFastResponseStart", _flatPos];
@@ -148,8 +148,7 @@ if (isServer) then {
 		};
 	}  forEach (if (isMultiplayer) then {playableUnits} else {switchableUnits});
 
-	{systemChat "Mission Setup: 4";} remoteExec ["bis_fnc_call", 0];
-	sleep 1;
+	["Mission Setup: 4", true] call TRGM_fnc_loadingStep;
 	if (AdvancedSettings select ADVSET_VIRTUAL_ARSENAL_IDX == 1) then {
 		//_AmmoBox1 addAction [localize "STR_TRGM2_startInfMission_VirtualArsenal", {["Open",true] spawn BIS_fnc_arsenal}];
 		[_AmmoBox1, [localize "STR_TRGM2_startInfMission_VirtualArsenal",{["Open",true] spawn BIS_fnc_arsenal}]] remoteExec ["addAction", 0];
@@ -159,50 +158,47 @@ if (isServer) then {
 		_radio = selectRandom ["uns_radio2_radio","uns_radio2_transitor","uns_radio2_transitor02"] createVehicle _flatPos7;
 	};
 
-	{systemChat "Mission Setup: 3.7";} remoteExec ["bis_fnc_call", 0];
-	sleep 1;
+	["Mission Setup: 3.7", true] call TRGM_fnc_loadingStep;
 
 	//sl setPos [7772.8,20744.6,0];
 	/*HERE WHY THIS CAUSE MASSIVE SLOWDOWN??????????????????????????????????????? */
 	_flatPosUnits = _flatPosCampFire;
-	{systemChat "Mission Setup: 3.5";} remoteExec ["bis_fnc_call", 0];
-	sleep 1;
+	["Mission Setup: 3.5", true] call TRGM_fnc_loadingStep;
 
 	_flatPosUnits = [_flatPosCampFire, 8, 17, 10, 0, 0.5, 0,[],[_behindBlockPos,_behindBlockPos]] call BIS_fnc_findSafePos;
 
-	{systemChat "Mission Setup: 3.3";} remoteExec ["bis_fnc_call", 0];
-	sleep 1;
+	["Mission Setup: 3.3", true] call TRGM_fnc_loadingStep;
 
 	/* HERE ... why when this is uncommented does it cause slowdown?????
 	//try create seperate file, and run this manually after fully loaded???
 
 	//AOCampPos
 	if (!isnil "sl") then {sl setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.7";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.7", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_2") then {k1_2 setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.6";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.6", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_3") then {k1_3  setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.5";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.5", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_4") then {k1_4  setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.4";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.4", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_5") then {k1_5  setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.3";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.3", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_6") then {k1_6  setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.2";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.2", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 
 	if (!isnil "k1_7") then {k1_7  setPos _flatPosUnits};
-	{systemChat "Mission Setup: 3.1.1";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3.1.1", true] call TRGM_fnc_loadingStep;
 	sleep 1;
 	//*/
 
@@ -211,6 +207,6 @@ if (isServer) then {
 	MissionLoaded = true;
 	publicVariable "MissionLoaded";
 
-	{systemChat "Mission Setup: 3";} remoteExec ["bis_fnc_call", 0];
+	["Mission Setup: 3", true] call TRGM_fnc_loadingStep;
 	[""] remoteExecCall ["Hint", 0];
 };

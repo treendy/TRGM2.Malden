@@ -9,7 +9,7 @@ if (count ObjectivePossitions > 1 && selectRandom [true,true,false]) then {
 	[] execVM "RandFramework\AoToAoPatrol.sqf";
 };
 
-{systemChat "Mission Events: Comms 10";} remoteExec ["bis_fnc_call", 0];
+["Mission Events: Comms 10", true] call TRGM_fnc_loadingStep;
 
 //Check if radio tower is near
 //Land_TTowerBig_2_F    Land_TTowerBig_1_F       Land_Communication_F       Land_TBox_F
@@ -22,20 +22,20 @@ _TowersNear = _TowersNear select {!(_x in ObjectiveCommsTowers)};
 
 
 
-{systemChat "Mission Events: Comms 9";} remoteExec ["bis_fnc_call", 0];
+["Mission Events: Comms 9", true] call TRGM_fnc_loadingStep;
 {
 	[[_x, [localize "STR_TRGM2_TRENDfncsetOtherAreaStuff_CheckEnemyComms","RandFramework\checkForComms.sqf",[_x]]],"addAction",true,true] call BIS_fnc_MP;
 } forEach _TowersNear;
 if (count _TowersNear > 0) then {
 //if (!(isNull _pepe)) then {
-	{systemChat "Mission Events: Comms 8";} remoteExec ["bis_fnc_call", 0];
+	["Mission Events: Comms 8", true] call TRGM_fnc_loadingStep;
 	TowerBuild = _TowersNear select 0;
 	TowerClassName = typeOf TowerBuild;
 	publicVariable "TowerBuild";
 	_TowerX = position TowerBuild select 0;
 	_TowerY = position TowerBuild select 1;
 	_distanceHQ = getMarkerPos "mrkHQ" distance [_TowerX, _TowerY];
-	{systemChat "Mission Events: Comms 7";} remoteExec ["bis_fnc_call", 0];
+	["Mission Events: Comms 7", true] call TRGM_fnc_loadingStep;
 	if (_distanceHQ > 1400) then {
 		bHasCommsTower = true;
 		CommsTowerPos = [_TowerX, _TowerY];
@@ -51,9 +51,9 @@ if (count _TowersNear > 0) then {
 			_wp4PosTower = [ _wayX - _PatrolDist, _wayY + _PatrolDist, 0];
 			_wp5PosTower = [ _wayX + _PatrolDist, _wayY + _PatrolDist, 0];
 
-			{systemChat "Mission Events: Comms 6";} remoteExec ["bis_fnc_call", 0];
+			["Mission Events: Comms 6", true] call TRGM_fnc_loadingStep;
 			if (!(surfaceIsWater _wp1PosTower) && !(surfaceIsWater _wp2PosTower) && !(surfaceIsWater _wp3PosTower) && !(surfaceIsWater _wp4PosTower)) then {
-				{systemChat "Mission Events: Comms 5";} remoteExec ["bis_fnc_call", 0];
+				["Mission Events: Comms 5", true] call TRGM_fnc_loadingStep;
 				//1 in (_maxGroups*2) chance of having an AA/AT guy
 
 				_DiamPatrolGroupTower = createGroup east;
@@ -84,13 +84,13 @@ if (count _TowersNear > 0) then {
 				[_DiamPatrolGroupTower, 4] setWaypointType "CYCLE";
 				_DiamPatrolGroupTower setBehaviour "SAFE";
 			};
-			{systemChat "Mission Events: Comms 4";} remoteExec ["bis_fnc_call", 0];
+			["Mission Events: Comms 4", true] call TRGM_fnc_loadingStep;
 
 		};
 
 
 		if (selectRandom [true,true,true]) then {
-			{systemChat "Mission Events: Comms 3";} remoteExec ["bis_fnc_call", 0];
+			["Mission Events: Comms 3", true] call TRGM_fnc_loadingStep;
 
 			_trg = createTrigger ["EmptyDetector", position TowerBuild];
 			_trg setVariable ["DelMeOnNewCampaignDay",true];
@@ -101,14 +101,14 @@ if (count _TowersNear > 0) then {
 			_trg setTriggerStatements [_sTriggerString, "bCommsBlocked = true; publicVariable ""bCommsBlocked""; [this] execVM ""RandFramework\RandScript\commsBlocked.sqf"";", ""];
 
 			publicVariable "TowerBuild";
-			{systemChat "Mission Events: Comms 2";} remoteExec ["bis_fnc_call", 0];
+			["Mission Events: Comms 2", true] call TRGM_fnc_loadingStep;
 		};
-		{systemChat "Mission Events: Comms 1";} remoteExec ["bis_fnc_call", 0];
+		["Mission Events: Comms 1", true] call TRGM_fnc_loadingStep;
 
 	};
 };
 
-{systemChat "Mission Events: CommsEND";} remoteExec ["bis_fnc_call", 0];
+["Mission Events: CommsEND", true] call TRGM_fnc_loadingStep;
 
 
 
@@ -135,13 +135,13 @@ if (!(isNil "IsTraining")) then {
 else {
 
 
-{systemChat "Loading Events : 15";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 15", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 		[_mainObjPos,1900,false,false,nil, false] execVM "RandFramework\setTargetEvent.sqf";
 		sleep 1;
 	};	
 
-{systemChat "Loading Events : 14";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 14", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance || !isNil("ForceCacheTargetEventLoc")) then {
 		if (!isNil("ForceCacheTargetEventLoc")) then {
 			[ForceCacheTargetEventLoc,100,false,false,nil,true,false,true] execVM "RandFramework\setTargetEvent.sqf";
@@ -154,27 +154,27 @@ else {
 		sleep 1;
 	};	
 
-{systemChat "Loading Events : 13";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 13", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setATMineEvent.sqf";
 		sleep 1;
 	};
 
-{systemChat "Loading Events : 12";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 12", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setDownCivCarEvent.sqf";
 		sleep 1;
 	};	
 
-{systemChat "Loading Events : 11";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 11", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setATMineEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 10";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 10", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance || !isNil("ForceWarZoneLoc")) then {
 	//if (true) then {
 		//_eventType = selectRandom[4]; //1=fullWar  2=AOOnly  3=WarzoneOnly  4=warzoneOnlyFullWar (only set to warzone now... was strange over AO... maybe at some point in future can stop flak when player near AO)
@@ -186,13 +186,13 @@ else {
 		};
 		sleep 1;
 	};
-{systemChat "Loading Events : 9";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 9", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setMedicalEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 8";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 8", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance || !isNil("ForceDownedChopperEventLoc")) then {
 	//if (true) then {
 		if (!isNil("ForceDownedChopperEventLoc")) then {
@@ -203,13 +203,13 @@ else {
 		};
 		sleep 1;
 	};		
-{systemChat "Loading Events : 7";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 7", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setDownConvoyEvent.sqf";
 		sleep 1;
 	};		
-{systemChat "Loading Events : 6";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 6", true] call TRGM_fnc_loadingStep;
 	if (selectRandom ChanceOfOccurance) then {
 	//if (true) then {
 		[_mainObjPos] execVM "RandFramework\setDownCivCarEvent.sqf";
@@ -219,32 +219,32 @@ else {
 	
 
 //these are more likely to show (instead of using ChanceOfOccurance), as a lot of times, these are not a trap, just an empty vehicle or a pile of rubbish
-{systemChat "Loading Events : 5";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 5", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 4";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 4", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 3";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 3", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 2";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 2", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 1";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 1", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
 	};
-{systemChat "Loading Events : 0";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : 0", true] call TRGM_fnc_loadingStep;
 	if (selectRandom [true,true,false]) then {
 		[_mainObjPos] execVM "RandFramework\setIEDEvent.sqf";
 		sleep 1;
@@ -254,7 +254,7 @@ else {
 	
 
 
-{systemChat "Loading Events : END";} remoteExec ["bis_fnc_call", 0];
+["Loading Events : END", true] call TRGM_fnc_loadingStep;
 };
 
 //worldName call BIS_fnc_mapSize << equals the width in meters
@@ -271,7 +271,7 @@ if (_mapSize < 10000) then {
 };
 
 if (IsFullMap) then {
-	{systemChat "Loading Full Map Events : BEGIN";} remoteExec ["bis_fnc_call", 0];
+	["Loading Full Map Events : BEGIN", true] call TRGM_fnc_loadingStep;
 	[_mainObjPos,true] execVM "RandFramework\setDownCivCarEvent.sqf";
 	[_mainObjPos,true] execVM "RandFramework\setDownedChopperEvent.sqf";
 	[_mainObjPos,true] execVM "RandFramework\setATMineEvent.sqf";
@@ -289,7 +289,7 @@ if (IsFullMap) then {
 		[_mainObjPos,2000,false,false,nil,nil,true] execVM "RandFramework\setIEDEvent.sqf";
 	};
 
-	{systemChat "Loading Full Map Events : END";} remoteExec ["bis_fnc_call", 0];
+	["Loading Full Map Events : END", true] call TRGM_fnc_loadingStep;
 
 };
 //chance of a convey, start somewhere random, parked up and ready to move, wait random time, then start driving to location

@@ -110,7 +110,7 @@
 		playMusic "";
 		0 fadeMusic 1;
 		playMusic NewMissionMusic;
-		{systemChat format["StartMission Music: %1", NewMissionMusic];} remoteExec ["bis_fnc_call", 0];
+		[format ["StartMission Music: %1", NewMissionMusic], true] call TRGM_fnc_loadingStep;
 
 		txt1Layer = "txt1" call BIS_fnc_rscLayer;
 		txt2Layer = "txt2" call BIS_fnc_rscLayer;
@@ -174,7 +174,7 @@
 		sleep 3;
 
 
-		{systemChat "FinalCleanup";} remoteExec ["bis_fnc_call", 0];
+		["FinalCleanup", true] call TRGM_fnc_loadingStep;
 		call compile preprocessFileLineNumbers "RandFramework\RandScript\FinalSetupCleaner.sqf";
 
 		sleep 2;
@@ -183,7 +183,7 @@
 			//AOCampPos
 			if (!isnil "sl") then {
 				sl setPos AOCampPos;
-				{systemChat "Moving Players";} remoteExec ["bis_fnc_call", 0];
+				["Moving Players", true] call TRGM_fnc_loadingStep;
 				sleep 1;
 				{_x setpos AOCampPos} forEach units group sl;
 			};

@@ -1,11 +1,11 @@
-{systemChat "Mission Setup: 16";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 16", true] call TRGM_fnc_loadingStep;
 
 #include "..\setUnitGlobalVars.sqf";
 #include "..\RandFramework\RandScript\trendFunctions.sqf";
 //#include "..\RandFramework\CustomMission\customMission.sqf";
 
 //This is only ever called on server!!!!
-{systemChat "Mission Setup: 15";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 15", true] call TRGM_fnc_loadingStep;
 
 TRGM_Logic setVariable ["DeathRunning", false, true];
 TRGM_Logic setVariable ["PointsUpdating", false, true];
@@ -15,7 +15,7 @@ TRGM_Logic setVariable ["PointsUpdating", false, true];
 //publicVariable "debugMessages";
 
 
-{systemChat "Mission Setup: 14.5";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 14.5", true] call TRGM_fnc_loadingStep;
 
 _ThisTaskTypes = nil;
 _IsMainObjs = nil;
@@ -40,7 +40,7 @@ if (iMissionParamObjective3 > 0) then {
 	_SideMissionTasksToUse2 = [iMissionParamObjective3];
 };
 
-{systemChat "Mission Setup: 14";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 14", true] call TRGM_fnc_loadingStep;
 
 iMissionSetup = iMissionParamType;
 if (iMissionSetup == 0) then {
@@ -244,7 +244,7 @@ if (!(isNil "IsTraining")) then {
 MissionParamsSet = true;
 publicVariable "MissionParamsSet";
 
-{systemChat "Mission Setup: 13";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 13", true] call TRGM_fnc_loadingStep;
 
 publicVariable "MaxBadPoints";
 
@@ -252,7 +252,7 @@ _randInfor1X = nil;
 _randInfor1Y = nil;
 _buildings = nil;
 
-{systemChat "Mission Setup: 12.5";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 12.5", true] call TRGM_fnc_loadingStep;
 
 while {(InfTaskCount < count _ThisTaskTypes)} do {
 	_iTaskIndex = 0;
@@ -287,7 +287,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 	};
 
 	//hint "c";
-{systemChat "Mission Setup: 12";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 12", true] call TRGM_fnc_loadingStep;
 
 	//if (!InfTaskStarted) then {
 	if (true) then {
@@ -311,7 +311,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 				_CustomMissionEnabled = false;
 
 				_bNewTaskSetup = false;
-				{systemChat "Mission Setup: 11";} remoteExec ["bis_fnc_call", 0];
+				["Mission Setup: 11", true] call TRGM_fnc_loadingStep;
 
 				if (_iThisTaskType == 1) then {_MissionTitle = localize "STR_TRGM2_startInfMission_MissionTitle1"}; //Hack Data
 				if (_iThisTaskType == 2) then {_MissionTitle = localize "STR_TRGM2_startInfMission_MissionTitle2"}; //Steal data from research vehicle
@@ -375,11 +375,10 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 				//orangestest*/
 
 				//kill leader (he will run away in car to AO)    ::   save stranded guys    ::      
-				{systemChat "Mission Setup: 10";} remoteExec ["bis_fnc_call", 0];
+				["Mission Setup: 10", true] call TRGM_fnc_loadingStep;
 				_attempts = 0;
 				while {!_bInfor1Found} do {
 					_attempts = _attempts + 1;
-					{systemChat "Mission Setup: 9";} remoteExec ["bis_fnc_call", 0];
 					_markerInformant1 = nil;
 
 
@@ -479,7 +478,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 								};
 								//###################################### CUSTOM MISSION ###################
 				
-								{systemChat "Mission Setup: 8-0-10";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-10", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 99999 || _bNewTaskSetup) then {
 									[_MarkerType,_infBuilding,_inf1X,_inf1Y,_roadSearchRange, _bCreateTask, _iTaskIndex, _bIsMainObjective] call fnc_CustomMission;		
 									//a custom mission can move the AO centre (Secure Comms Tower centres it on the tower it spawns), so the marker, patrols and sentries follow it
@@ -492,7 +491,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 									};
 								};
 								//###################################### Hack Data ###################
-								{systemChat "Mission Setup: 8-0-9";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-9", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 1) then {
 									_allpositionsLaptop1 = _infBuilding buildingPos -1;
 									_sLaptop1Name = format["objLaptop%1",_iTaskIndex];
@@ -514,7 +513,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										localize "STR_TRGM2_startInfMission_MissionTitle1_Desc2"];
 								};
 								//###################################### Steal data from research vehicle ###################
-								{systemChat "Mission Setup: 8-0-8";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-8", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 2) then {
 									if (_MarkerType != "empty") then { _MarkerType = "hd_unknown"; };
 									_nearestRoad = nil;
@@ -533,7 +532,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										localize "STR_TRGM2_startInfMission_MissionTitle2_Desc"];
 								};
 								//###################################### Destroy Ammo Trucks ###################
-								{systemChat "Mission Setup: 8-0-7";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-7", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 3) then {
 									_allowFriendlyIns = false;
 									if (_MarkerType != "empty") then { _MarkerType = "hd_unknown"; };
@@ -595,7 +594,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 								};
 
 								//###################################### Destroy AAA ###################
-								{systemChat "Mission Setup: 8-0-6";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-6", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 9) then {
 									_allowFriendlyIns = false;
 									if (_MarkerType != "empty") then { _MarkerType = "hd_unknown"; };
@@ -670,7 +669,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 
 								};
 								//###################################### Destroy Arti ###################
-								{systemChat "Mission Setup: 8-0-5";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-0-5", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 10) then {
 									_allowFriendlyIns = false;
 									if (_MarkerType != "empty") then { _MarkerType = "hd_unknown"; };
@@ -748,7 +747,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										localize "STR_TRGM2_startInfMission_MissionTitle10_Desc"];
 								};
 								 //###################################### informant,intorigate officer, weapon dealer or kill officer, POW #########################################
-								 {systemChat "Mission Setup: 8-4";} remoteExec ["bis_fnc_call", 0];
+								 ["Mission Setup: 8-4", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 4 || _iThisTaskType == 5 || _iThisTaskType == 7 || _iThisTaskType == 8 || _iThisTaskType == 11 || _iThisTaskType == 12) then { //if informant,intorigate officer, weapon dealer or kill officer or rescue POW, rescue reporter
 
 									_allpositionsLaptop1 = _infBuilding buildingPos -1;
@@ -1065,7 +1064,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 
 								};
 								//####################BUG RADIO##########################
-								{systemChat "Mission Setup: 8-3";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-3", true] call TRGM_fnc_loadingStep;
 								if (_iThisTaskType == 6) then {
 									_allpositionsRadio1 = _infBuilding buildingPos -1;
 									_sRadio1Name = format["objRadio%1",_iTaskIndex];
@@ -1091,7 +1090,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										(localize "STR_TRGM2_startInfMission_MissionTitle6_Desc")];
 								};
 								//##############################################
-								{systemChat "Mission Setup: 8-2";} remoteExec ["bis_fnc_call", 0];
+								["Mission Setup: 8-2", true] call TRGM_fnc_loadingStep;
 
 								if (!isNil "Mission1Title") then {_MissionTitle = Mission1Title};
 								if (!isNil "Mission1Desc") then {_sTaskDescription = Mission1Desc};
@@ -1198,8 +1197,8 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 						};
 
 					};
-					{systemChat "Mission Setup: 8-1";} remoteExec ["bis_fnc_call", 0];
 				};
+				[format ["Mission Setup: 8-1 (place found after %1 tries)", _attempts], true] call TRGM_fnc_loadingStep;
 				if (InfTaskCount == 0) then {
 					CurrentZeroMissionTitle = _MissionTitle; //curently only used for campaign
 					if (MainMissionTitle != "") then {CurrentZeroMissionTitle = MainMissionTitle};
@@ -1208,7 +1207,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 						MainMissionTitle = "Objective Unknown";
 					};
 				};
-				{systemChat "Mission Setup: 8-0";} remoteExec ["bis_fnc_call", 0];
+				["Mission Setup: 8-0", true] call TRGM_fnc_loadingStep;
 				InfTaskCount = InfTaskCount + 1;
 
 
@@ -1218,7 +1217,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 };
 
 
-{systemChat "Mission Setup: 7";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 7", true] call TRGM_fnc_loadingStep;
 
 _trgComplete = createTrigger ["EmptyDetector", [0,0]];
 _trgComplete setVariable ["DelMeOnNewCampaignDay",true];
@@ -1253,7 +1252,7 @@ else {
 
 };
 
-{systemChat "Mission Setup: 6";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 6", true] call TRGM_fnc_loadingStep;
 ///*orangestest
 
 
@@ -1264,7 +1263,7 @@ else {
 //orangestest*/
 
 //orangestest*/
-{systemChat "Mission Setup: 2";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 2", true] call TRGM_fnc_loadingStep;
 
 
 TREND_fnc_PopulateLoadingWait = {
@@ -1284,7 +1283,7 @@ TREND_fnc_PopulateLoadingWait = {
 
 	
 
-{systemChat "Mission Setup: 1";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 1", true] call TRGM_fnc_loadingStep;
 
 
 publicVariable "debugMessages";
@@ -1297,4 +1296,4 @@ hint (localize "STR_TRGM2_startInfMission_SoItBegin");
 
 
 
-{systemChat "Mission Setup: 0";} remoteExec ["bis_fnc_call", 0];
+["Mission Setup: 0", true] call TRGM_fnc_loadingStep;
