@@ -5,6 +5,21 @@
 
 civilian setFriend [east, 1];
 
+//Soldiers made with  group createUnit [class, ...]  keep the side of their CLASS, not of the group they are put in.
+//With auto-detected factions that is wrong side: a NATO-class enemy in an OPFOR group stays WEST and its own squad
+//shoots it (and a CSAT-class friendly in our group stays EAST). Rejoining the unit to its own group fixes the side.
+//Captive units (POWs, hostages) are left alone on purpose.
+if (isServer && isNil "TRGM_SideFixEH") then {
+	TRGM_SideFixEH = addMissionEventHandler ["EntityCreated", {
+		params ["_entity"];
+		//fires a frame after createUnit, so the creating script has already set the group / captive state;
+		//no delay, so units spawned next to each other can't shoot each other first
+		if (_entity isKindOf "CAManBase" && {alive _entity} && {!captive _entity} && {side _entity != side group _entity} && {side _entity != sideEnemy}) then {
+			[_entity] joinSilent (group _entity);
+		};
+	}];
+};
+
 if (isNil("CustomObjectsSet")) then {
 	CustomObjectsSet = false;
 	publicVariable "CustomObjectsSet";

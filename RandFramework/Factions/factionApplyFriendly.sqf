@@ -101,7 +101,9 @@ private _fnc_many = {
 ["FriendlyCheckpointUnits", ["riflemen"] call _fnc_list] call _fnc_many;
 ["FriendlyFastResponseVehicles", ["armedcars","unarmedcars"] call _fnc_list] call _fnc_many;
 ["SupplySupportChopperOptions", _transportHelos] call _fnc_many;
-["AirSupportOptions", ["armedhelos"] call _fnc_list] call _fnc_many;
+//the CAS support module flies a bombing run, so it needs an armed plane (a helicopter never turns up);
+//a faction without one keeps the default plane
+["AirSupportOptions", (["planes"] call _fnc_list) select { [_x] call TRGM_Faction_fnc_IsArmed }] call _fnc_many;
 ["ArtiSupportOptions", ["artillery"] call _fnc_list] call _fnc_many;
 ["FriendlyUnarmedCar", ["unarmedcars"] call _fnc_list] call _fnc_many;
 ["FriendlyMedicalTruck", ["medicaltrucks"] call _fnc_list] call _fnc_many;

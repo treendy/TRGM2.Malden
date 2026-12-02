@@ -612,7 +612,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 									_objVehicle = nil;
 									_objVehicle = _truckType createVehicle [0,0,500];
 									_objVehicle setVariable [_sTargetName, _objVehicle, true];
-									createVehicleCrew _objVehicle;
+									[_objVehicle, EnemySide] call TRGM_fnc_createVehicleCrewSide;
 									missionNamespace setVariable [_sTargetName, _objVehicle];
 									_objVehicle setPos _flatPos;
 									_objVehicle disableAI "MOVE";
@@ -636,7 +636,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										_objVehicle2 = nil;
 										_objVehicle2 = _truckType createVehicle [20,20,500];
 										_objVehicle2 setVariable [_sTargetName2, _objVehicle2, true];
-										createVehicleCrew _objVehicle2;
+										[_objVehicle2, EnemySide] call TRGM_fnc_createVehicleCrewSide;
 										missionNamespace setVariable [_sTargetName2, _objVehicle2];
 										_objVehicle2 setPos _flatPos2;
 										_objVehicle2 disableAI "MOVE";
@@ -686,7 +686,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 									_objVehicle = nil;
 									_objVehicle = _truckType createVehicle [0,0,500];
 									_objVehicle setVariable [_sTargetName, _objVehicle, true];
-									createVehicleCrew _objVehicle;
+									[_objVehicle, EnemySide] call TRGM_fnc_createVehicleCrewSide;
 									missionNamespace setVariable [_sTargetName, _objVehicle];
 									_objVehicle setPos _flatPos;
 									_objVehicle disableAI "MOVE";
@@ -712,7 +712,7 @@ while {(InfTaskCount < count _ThisTaskTypes)} do {
 										_objVehicle2 = nil;
 										_objVehicle2 = _truckType createVehicle [20,20,500];
 										_objVehicle2 setVariable [_sTargetName2, _objVehicle2, true];
-										createVehicleCrew _objVehicle2;
+										[_objVehicle2, EnemySide] call TRGM_fnc_createVehicleCrewSide;
 										missionNamespace setVariable [_sTargetName2, _objVehicle2];
 										_objVehicle2 setPos _flatPos2;
 										_objVehicle2 disableAI "MOVE";
