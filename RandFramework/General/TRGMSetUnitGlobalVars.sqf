@@ -411,7 +411,9 @@ Cones = ["RoadCone_F"];
 
 	civUniformClasses = ["U_C_Poloshirt_stripped","U_C_Poloshirt_blue","U_C_Poloshirt_burgundy","U_C_Poloshirt_tricolour","U_C_Poloshirt_salmon","U_C_Poloshirt_redwhite","U_C_Poloshirt_redwhite"];
 
-	IEDClassNames = ["IEDUrbanBig_F","IEDLandBig_F","ACE_IEDUrbanBig_Range","IEDUrbanSmall_F"];
+	IEDClassNames = ["IEDUrbanBig_F","IEDLandBig_F","IEDUrbanSmall_F"];
+	//the ACE IED only exists when ACE is loaded (without it createVehicle fails and no IED is placed)
+	if (isClass (configFile >> "CfgPatches" >> "ace_main")) then { IEDClassNames pushBack "ACE_IEDUrbanBig_Range"; };
 	IEDFakeClassNames = ["Land_GarbagePallet_F","Land_JunkPile_F"];
 	ATMinesClassNames = ["ATMine"];
 	WreckCarClasses = ["Land_Wreck_Slammer_F","Land_Wreck_Truck_dropside_F","Land_Wreck_Offroad2_F","Land_Wreck_Car3_F","Land_Wreck_Truck_F"];
