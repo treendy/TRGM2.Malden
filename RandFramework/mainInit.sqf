@@ -5,6 +5,21 @@
 
 civilian setFriend [east, 1];
 
+//Soldiers made with  group createUnit [class, ...]  keep the side of their CLASS, not of the group they are put in.
+//With auto-detected factions that is wrong side: a NATO-class enemy in an OPFOR group stays WEST and its own squad
+//shoots it (and a CSAT-class friendly in our group stays EAST). Rejoining the unit to its own group fixes the side.
+//Captive units (POWs, hostages) are left alone on purpose.
+if (isServer && isNil "TRGM_SideFixEH") then {
+	TRGM_SideFixEH = addMissionEventHandler ["EntityCreated", {
+		params ["_entity"];
+		//fires a frame after createUnit, so the creating script has already set the group / captive state;
+		//no delay, so units spawned next to each other can't shoot each other first
+		if (_entity isKindOf "CAManBase" && {alive _entity} && {!captive _entity} && {side _entity != side group _entity} && {side _entity != sideEnemy}) then {
+			[_entity] joinSilent (group _entity);
+		};
+	}];
+};
+
 if (isNil("CustomObjectsSet")) then {
 	CustomObjectsSet = false;
 	publicVariable "CustomObjectsSet";
@@ -373,7 +388,7 @@ if (!isDedicated) then {
 	_thread = [] spawn {
 		_unit = player;
 		while {true} do {
-			waitUntil {_unit != player };
+			waitUntil {sleep 0.5; _unit != player };
 			group player selectLeader player;
 			//hintSilent " Player has changed";
 			[_unit] call TransferProviders;
@@ -398,7 +413,7 @@ if (!isMultiplayer) then {
 
 _isAdmin = (!isMultiplayer || isMultiplayer && !isDedicated && isServer || isMultiplayer && !isServer && (call BIS_fnc_admin) != 0);
 if (!isDedicated && _isAdmin) then {
-	waitUntil {bOptionsSet};
+	waitUntil {sleep 0.5; bOptionsSet};
 	if (iMissionParamType != 5) then {	//if isCampaign, dont allow to select AO
 		if (AdvancedSettings select ADVSET_SELECT_AO_IDX == 1) then {
 			mrkAoSelect1 = nil;
@@ -458,7 +473,7 @@ if (!isDedicated && _isAdmin) then {
 
 
 
-waitUntil {bAndSoItBegins};
+waitUntil {sleep 0.5; bAndSoItBegins};
 
 Private _coreCountSleep = 0.1;
 
@@ -574,15 +589,14 @@ if (isServer) then {
 	{systemChat format["Mission Core: %1", "EnemyFactionDataProcessed"];} remoteExec ["bis_fnc_call", 0];
 	sleep _coreCountSleep;
 
-        _isAceRespawnWithGear = false;
- 	if ([] call TRGM_fnc_isCbaLoaded) then {
-	   // check for ACE respawn with gear setting
-  	   _isAceRespawnWithGear = "ace_respawn_savePreDeathGear" call CBA_settings_fnc_get;
-	};
+	//CBA without ACE: the ACE setting does not exist and CBA_settings_fnc_get returns nil, which used to
+	//skip the respawn loadout handler (RHS players respawned in the editor kit). Only ACE with its
+	//"save pre-death gear" setting on looks after the kit itself.
+	_isAceRespawnWithGear = isClass (configFile >> "CfgPatches" >> "ace_main") && {(missionNamespace getVariable ["ace_respawn_savePreDeathGear", false]) isEqualTo true};
 	
 	{systemChat format["Mission Core: %1", "savePreDeathGear"];} remoteExec ["bis_fnc_call", 0];
 	sleep _coreCountSleep;
-	if (LoadoutData != "" || LoadoutDataDefault != "") then {
+	if (LoadoutData != "" || LoadoutDataDefault != "" || !isNil "TRGM_AutoFriendlyRoleClasses") then {
 		{
 			//_x setVariable ["UnitRole",_unitRole];
 			_handle = [_x] execVM "RandFramework\setLoadout.sqf";
@@ -627,7 +641,7 @@ if (isServer) then {
 systemChat format["Mission Core: %1", "PreCustomObjectSet"];
 sleep _coreCountSleep;
 
-waitUntil {CustomObjectsSet};
+waitUntil {sleep 0.5; CustomObjectsSet};
 
 systemChat format["Mission Core: %1", "PostCustomObjectSet"];
 sleep _coreCountSleep;
@@ -683,7 +697,7 @@ else {
 systemChat format["Mission Core: %1", "InitCampaign/StartMission ran"];
 sleep _coreCountSleep;
 
-waitUntil {MissionLoaded};
+waitUntil {sleep 0.5; MissionLoaded};
 
 systemChat format["Mission Core: %1", "MissionLoaded true"];
 sleep _coreCountSleep;
@@ -725,14 +739,12 @@ TREND_fnc_CheckBadPoints = {
 			_lastBadPoints = BadPoints;
 			if (iMissionParamType != 5) then {
 				if (_dCurrentRep <= 0 && iMissionParamRepOption == 1) then {
-					_iCurrentTaskCount = 0;
 					["tskKeepAboveAverage", "failed"] call FHQ_TT_setTaskState;
-					while {_iCurrentTaskCount < count ActiveTasks} do {
-						if (!(ActiveTasks call FHQ_TT_areTasksCompleted)) then {
-							[ActiveTasks select _iCurrentTaskCount, "failed"] call FHQ_TT_setTaskState;
-							_iCurrentTaskCount = _iCurrentTaskCount + 1;
+					{
+						if (!([_x] call FHQ_TT_areTasksCompleted)) then {
+							[_x, "failed"] call FHQ_TT_setTaskState;
 						};
-					};
+					} forEach ActiveTasks;
 					sleep 2;
 
 					[FriendlySide, ["DeBrief", localize "STR_TRGM2_mainInit_Debrief", "Debrief", ""]] call FHQ_TT_addTasks;
@@ -864,7 +876,7 @@ if (isServer) then {
 			//work out how to deal with JIP if sandstorm already playing
 			//Maybe store timer, and how long left... so if player JIP, it will fire off storm script if currently runnig and adjust the time to play to what is left
 			SandStormTimer = selectRandom [150,390,630];
-			publicVariable SandStormTimer;
+			publicVariable "SandStormTimer";
 			{nul = [SandStormTimer,false] execvm "RandFramework\RikoSandStorm\ROSSandstorm.sqf";} remoteExec ["bis_fnc_call", 0];
 			//Set enemy skill
 			{

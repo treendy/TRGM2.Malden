@@ -14,6 +14,16 @@ if (_unitVarType != "") then {
 	_unit setVariable ["UnitRole",_unitVarType,true]; //so the NEXT respawn still knows the role
 };
 
+//Auto-detected friendly faction (see RandFramework\Factions): copy the whole kit of that faction's
+//soldier for this role, keeping the radio the unit already has (TFAR/ACRE).
+private _autoRoleIdx = if (isNil "TRGM_AutoFriendlyRoleClasses" || {_unitVarType == ""}) then {-1} else {TRGM_AutoFriendlyRoleClasses findIf {(_x select 0) == _unitVarType}};
+if (_autoRoleIdx > -1) exitWith {
+	private _kit = getUnitLoadout (configFile >> "CfgVehicles" >> ((TRGM_AutoFriendlyRoleClasses select _autoRoleIdx) select 1));
+	private _radio = ((getUnitLoadout _unit) select 9) select 2;
+	if (count _kit > 9 && {_radio != ""}) then { (_kit select 9) set [2, _radio]; };
+	_unit setUnitLoadout _kit;
+};
+
 _tempMergedLoadoutData = LoadoutDataDefault + "#" + LoadoutData;
 
 

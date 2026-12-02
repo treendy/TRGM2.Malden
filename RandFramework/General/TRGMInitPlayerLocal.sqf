@@ -73,12 +73,12 @@ CODEINPUT = [];
 				else {
 					if (!bOptionsSet) then {
 						txt1Layer = "txt1" call BIS_fnc_rscLayer;
-						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1 Admin " + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait2" + "</t>";
+						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1" + "Admin" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait2" + "</t>";
 						[_texta, 0, 0.220, 7, 1,0,txt1Layer] spawn BIS_fnc_dynamicText;
 					}
 					else {
 						txt1Layer = "txt1" call BIS_fnc_rscLayer;
-						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1 Admin " + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait3" + "</t>";
+						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1" + "Admin" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait3" + "</t>";
 						[_texta, 0, 0.220, 7, 1,0,txt1Layer] spawn BIS_fnc_dynamicText;
 					};
 					txt5Layer = "txt5" call BIS_fnc_rscLayer;
@@ -175,11 +175,10 @@ endMissionBoard removeAction _actChooseMission;
 
 [player] execVM "RandFramework\setLoadout.sqf";
 
-_isAceRespawnWithGear = false;
-if ([] call TRGM_fnc_isCbaLoaded) then {
-	 // check for ACE respawn with gear setting
-   _isAceRespawnWithGear = "ace_respawn_savePreDeathGear" call CBA_settings_fnc_get;
-};
+//CBA without ACE: the ACE setting does not exist and CBA_settings_fnc_get returns nil, which used to
+//skip the respawn loadout handler (RHS players respawned in the editor kit). Only ACE with its
+//"save pre-death gear" setting on looks after the kit itself.
+_isAceRespawnWithGear = isClass (configFile >> "CfgPatches" >> "ace_main") && {(missionNamespace getVariable ["ace_respawn_savePreDeathGear", false]) isEqualTo true};
 if (!isNil("_isAceRespawnWithGear")) then {
 	if (!_isAceRespawnWithGear) then {
 		player addEventHandler ["Respawn", { [player, _this select 1] execVM "RandFramework\setLoadout.sqf"; }];

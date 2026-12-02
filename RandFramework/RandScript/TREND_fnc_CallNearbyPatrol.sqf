@@ -56,7 +56,7 @@ if (isServer && count _thisThisList > 0) then {
 		PublicVariable "SpottedActiveFinished";
 	
 
-		_SpottedUnitPos = getpos (_thisThisList select 0);
+		_SpottedUnitPos = getpos _SpottedUnit; //not (_thisThisList select 0): the trigger list can be empty again after the sleep above
 
 		_maxPatrolSearch = 2000;
 
@@ -309,7 +309,7 @@ if (isServer && count _thisThisList > 0) then {
 					_nearplayercount = count _playerClose;
 					if (_nearplayercount > selectRandom [3,4]) then {_ChancesOfFireMortar = [true]; _iRoundsToFire = 2};
 					if (count _nearestMortars > 0 && speed _SpottedUnit < 1 && selectRandom _ChancesOfFireMortar && _SpottedUnit distance _MainObjectivePos > 200) then {
-						_menNear = nearestObjects [player, ["Man"], 1250];
+						_menNear = (nearestObjects [_SpottedUnit, ["Man"], 1250]) select {side _x == east};
 						_bAllowMortar = true;
 						_SpotterFound = false;
 						_Spotter = nil;

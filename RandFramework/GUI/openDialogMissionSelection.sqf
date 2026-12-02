@@ -40,7 +40,7 @@ if (isNil "InitialLoadedPreviousSettings" && !ForceMissionSetup) then {
 			if (count AdvancedSettings < 7) then {
 				AdvancedSettings pushBack (DefaultEnemyFactionValue select 0);
 			};
-			if (AdvancedSettings select 6 == 0) then { //we had an issue with some being set to zero (due to a bad published version, this makes sure any zeros are adjusted to correct id)
+			if ((AdvancedSettings select 6) isEqualTo 0) then { //we had an issue with some being set to zero (due to a bad published version, this makes sure any zeros are adjusted to correct id)
 				AdvancedSettings set [6,DefaultEnemyFactionValue select 0];
 			};
 

@@ -237,7 +237,7 @@ if (_PosFound) then {
 		if (_thisSide == east && _AllowTurrent) then {
 			_NearTurret1 = createVehicle [selectRandom CheckPointTurret, _initItem getPos [1,_direction+180], [], 0, "CAN_COLLIDE"];
 			_NearTurret1 setDir (_direction);
-			createVehicleCrew _NearTurret1;
+			[_NearTurret1, _thisSide] call TRGM_fnc_createVehicleCrewSide;
 		};
 	};
 	if (_iBarricadeType == "NONE") then {  //if none, then either use flag or defensive object

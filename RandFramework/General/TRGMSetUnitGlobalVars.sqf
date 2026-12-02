@@ -100,6 +100,34 @@ if (isClass(configFile >> "CfgPatches" >> "UK3CB_BAF_Equipment") &&
 
 };
 
+//Every other faction from the loaded mods, found automatically (RandFramework\Factions, adapted from
+//TRGMRedux by Chase (theace0296), GPL-3.0). The option value is the faction class name, a string, so a
+//saved choice still points at the same faction when the mod list changes. Enemy list: OPFOR first,
+//then Independent, then BLUFOR. Friendly list: BLUFOR first.
+call compile preprocessFileLineNumbers "RandFramework\Factions\factionInit.sqf";
+if (isNil "TRGM_AutoFactionList") then { TRGM_AutoFactionList = call TRGM_Faction_fnc_List; };
+private _sideTags = ["OPFOR", "BLUFOR", "IND"];
+{
+	private _side = _x;
+	{
+		_x params ["_class", "_name", "_factionSide"];
+		if (_factionSide == _side) then {
+			DefaultEnemyFactionArray pushBack _class;
+			DefaultEnemyFactionArrayText pushBack format ["%1 (%2)", _name, _sideTags select _side];
+		};
+	} forEach TRGM_AutoFactionList;
+} forEach [0, 2, 1];
+{
+	private _side = _x;
+	{
+		_x params ["_class", "_name", "_factionSide"];
+		if (_factionSide == _side) then {
+			DefaultFriendlyFactionArray pushBack _class;
+			DefaultFriendlyFactionArrayText pushBack format ["%1 (%2)", _name, _sideTags select _side];
+		};
+	} forEach TRGM_AutoFactionList;
+} forEach [1, 2, 0];
+
 
 //example: AdvancedSettings select ADVSET_ENEMY_FACTIONS_IDX
 ADVSET_VIRTUAL_ARSENAL_IDX = 0;
@@ -383,7 +411,9 @@ Cones = ["RoadCone_F"];
 
 	civUniformClasses = ["U_C_Poloshirt_stripped","U_C_Poloshirt_blue","U_C_Poloshirt_burgundy","U_C_Poloshirt_tricolour","U_C_Poloshirt_salmon","U_C_Poloshirt_redwhite","U_C_Poloshirt_redwhite"];
 
-	IEDClassNames = ["IEDUrbanBig_F","IEDLandBig_F","ACE_IEDUrbanBig_Range","IEDUrbanSmall_F"];
+	IEDClassNames = ["IEDUrbanBig_F","IEDLandBig_F","IEDUrbanSmall_F"];
+	//the ACE IED only exists when ACE is loaded (without it createVehicle fails and no IED is placed)
+	if (isClass (configFile >> "CfgPatches" >> "ace_main")) then { IEDClassNames pushBack "ACE_IEDUrbanBig_Range"; };
 	IEDFakeClassNames = ["Land_GarbagePallet_F","Land_JunkPile_F"];
 	ATMinesClassNames = ["ATMine"];
 	WreckCarClasses = ["Land_Wreck_Slammer_F","Land_Wreck_Truck_dropside_F","Land_Wreck_Offroad2_F","Land_Wreck_Car3_F","Land_Wreck_Truck_F"];

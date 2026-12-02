@@ -193,7 +193,7 @@ if (_MergedLoudoutData != "") then {
 								deleteVehicle chopper1;
 								sleep 0.01;
 								chopper1 = createVehicle [_object, _pos, [], 0, "CAN_COLLIDE"];
-								createVehicleCrew chopper1; 
+								[chopper1, FriendlySide] call TRGM_fnc_createVehicleCrewSide; //not createVehicleCrew alone: an OPFOR-faction chopper would get hostile crew 
 								chopper1 allowDamage false;
 								chopper1 setDir _dir;
 								chopper1 allowDamage false; 
@@ -217,7 +217,7 @@ if (_MergedLoudoutData != "") then {
 								chopper2 setPos (_pos vectorAdd [0,0,0.1]);
 								chopper2 allowDamage true;
 								chopper2 allowDamage false;
-								createVehicleCrew chopper2; 
+								[chopper2, FriendlySide] call TRGM_fnc_createVehicleCrewSide; 
 							};
 							case "FriendlyScoutVehicles" : {
 								FriendlyScoutVehicles = _object;

@@ -1091,6 +1091,8 @@ TREND_fnc_OccupyHouses = {
 		while {_iCount <= _unitCount} do
 		{
 			_allBuildings = nearestObjects [_sidePos, BasicBuildings, _distFromCent];
+			//no buildings in range (some calls only search 10 m): nothing to occupy, and selectRandom [] would leave _randBuilding undefined
+			if (count _allBuildings == 0) exitWith {};
 			//_allBuildings = nearestObjects [_sidePos, ["house"], _distFromCent];
 			_randBuilding = selectRandom _allBuildings;
 			_randBuildingPos = getPos _randBuilding;
