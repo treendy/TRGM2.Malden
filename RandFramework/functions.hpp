@@ -46,6 +46,12 @@ class TRGM   { // TAG
 
         class flyToLz{};
         class flyToBase{};
+
+        class flyToRopeInsert{};
+        class ropeHover{};
+        class ropeDescend{};
+        class ropeZipDown{};
+        class ropePoints{};
         
         class helicopterIsFlying{};
     };

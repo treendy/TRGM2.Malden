@@ -1,4 +1,4 @@
-params["_vehicle","_redZonePositions","_vehiclePositon","_baseLZPos","_radius","_minimumDistance","_markers","_baseRadius","_baseReturnAllowed","_isPickup"];
+params["_vehicle","_redZonePositions","_vehiclePositon","_baseLZPos","_radius","_minimumDistance","_markers","_baseRadius","_baseReturnAllowed","_isPickup",["_isRope", false]];
 scopeName "onMapClickedHandler";
 
 _resetMapState = {
@@ -29,6 +29,13 @@ if (_baseReturnAllowed && _pos distance2D _baseLZPos <= _baseRadius) then {
 	if (!(objNull isEqualTo _vehiclePositon) && (_vehiclePositon distance2D _pos < _minimumDistance)) then {
 		hint (localize "STR_TRGM2_transport_fnselectLzOnMapClick_TooCloseWalk");
 		breakOut "onMapClickedHandler"; // no need to check more
+	};
+
+	//rope insertion: no landing spot needed, it hovers over the exact point (a roof works too)
+	if (_isRope) then {
+		call _resetMapState;
+		[_pos, _vehicle] spawn TRGM_fnc_flyToRopeInsert;
+		breakOut "onMapClickedHandler";
 	};
 
 	/* Find a save landing Position */

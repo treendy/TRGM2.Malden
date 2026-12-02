@@ -1,4 +1,4 @@
-params ["_vehicle",["_isPickup", false]];
+params ["_vehicle",["_isPickup", false],["_isRope", false]];
 
 _redZonePositions = ObjectivePossitions-ClearedPositions-HiddenPossitions;
 _radius = 900;
@@ -50,10 +50,10 @@ if (!([_vehicle] call TRGM_fnc_helicopterIsFlying)) then {
 
 
 
-[_vehicle, _redZonePositions, _vehiclePositon,_baseLZPos, _radius,_minimumDistance, _markers,_baseRadius,_baseReturnAllowed,_isPickup] onMapSingleClick TRGM_fnc_selectLZOnMapClick;
+[_vehicle, _redZonePositions, _vehiclePositon,_baseLZPos, _radius,_minimumDistance, _markers,_baseRadius,_baseReturnAllowed,_isPickup,_isRope] onMapSingleClick TRGM_fnc_selectLZOnMapClick;
 
 openMap true;
-titleText[localize "STR_TRGM2_transport_fnselectLZ_SelectOutsideAO", "PLAIN"];
+titleText[localize (["STR_TRGM2_transport_fnselectLZ_SelectOutsideAO", "STR_TRGM2_transport_fnselectLZ_SelectRopePoint"] select _isRope), "PLAIN"];
 waitUntil {!visibleMap || !alive player};
 onMapSingleClick "";
 { deleteMarkerLocal _X; } forEach _markers;

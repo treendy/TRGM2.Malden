@@ -1626,6 +1626,26 @@
                 <Spanish>Derivando a diferente LZ</Spanish>
                 <Korean>다른 LZ로 전환</Korean>
             </Key>
+            <Key ID="STR_TRGM2_transport_fnaddTransportAction_RopeInsert">
+                <Original>Rope insertion (pick exact point)</Original>
+                <English>Rope insertion (pick exact point)</English>
+            </Key>
+            <Key ID="STR_TRGM2_transport_fnaddTransportAction_ZipDown">
+                <Original>Zip down the rope</Original>
+                <English>Zip down the rope</English>
+            </Key>
+            <Key ID="STR_TRGM2_transport_fnselectLZ_SelectRopePoint">
+                <Original>Select the exact point for the rope insertion (a roof works too)</Original>
+                <English>Select the exact point for the rope insertion (a roof works too)</English>
+            </Key>
+            <Key ID="STR_TRGM2_transport_fnflyToRopeInsert_Marker">
+                <Original>Ropes %1</Original>
+                <English>Ropes %1</English>
+            </Key>
+            <Key ID="STR_TRGM2_transport_fnflyToRopeInsert_RopesOut">
+                <Original>Ropes out, go go go!</Original>
+                <English>Ropes out, go go go!</English>
+            </Key>
             <Key ID="STR_TRGM2_transport_fnselectLzOnMapClick_RTB">
                 <Original>Copy that, RTB.</Original>
                 <English>Copy that, RTB.</English>
