@@ -589,11 +589,10 @@ if (isServer) then {
 	{systemChat format["Mission Core: %1", "EnemyFactionDataProcessed"];} remoteExec ["bis_fnc_call", 0];
 	sleep _coreCountSleep;
 
-        _isAceRespawnWithGear = false;
- 	if ([] call TRGM_fnc_isCbaLoaded) then {
-	   // check for ACE respawn with gear setting
-  	   _isAceRespawnWithGear = "ace_respawn_savePreDeathGear" call CBA_settings_fnc_get;
-	};
+	//CBA without ACE: the ACE setting does not exist and CBA_settings_fnc_get returns nil, which used to
+	//skip the respawn loadout handler (RHS players respawned in the editor kit). Only ACE with its
+	//"save pre-death gear" setting on looks after the kit itself.
+	_isAceRespawnWithGear = isClass (configFile >> "CfgPatches" >> "ace_main") && {(missionNamespace getVariable ["ace_respawn_savePreDeathGear", false]) isEqualTo true};
 	
 	{systemChat format["Mission Core: %1", "savePreDeathGear"];} remoteExec ["bis_fnc_call", 0];
 	sleep _coreCountSleep;

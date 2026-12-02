@@ -41,8 +41,14 @@ if (_baseReturnAllowed && _pos distance2D _baseLZPos <= _baseRadius) then {
 		_safeLandingZonePosition = [_pos , 0, 200, 20, 0, 0.3, 0,[],[[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
 	};
 
+	//dense maps (jungle, towns) rarely have a 20 m clear circle: try further out with a smaller clearance
+	if (_safeLandingZonePosition select 0 == 0) then {
+		_safeLandingZonePosition = [_pos , 0, 400, 12, 0, 0.4, 0,[],[[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+	};
+
 	if (_safeLandingZonePosition select 0 == 0) then { // no safe zone found
 		hint (localize "STR_TRGM2_transport_fnselectLzOnMapClick_LessBuildUp");
+		titleText [localize "STR_TRGM2_transport_fnselectLzOnMapClick_LessBuildUp", "PLAIN"]; //a hint alone is easy to miss with the map open
 	} else {
 		call _resetMapState;
 		[_safeLandingZonePosition, _vehicle, _isPickup] spawn TRGM_fnc_flyToLZ;
