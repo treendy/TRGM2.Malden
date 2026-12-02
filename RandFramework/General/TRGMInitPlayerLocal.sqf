@@ -73,12 +73,12 @@ CODEINPUT = [];
 				else {
 					if (!bOptionsSet) then {
 						txt1Layer = "txt1" call BIS_fnc_rscLayer;
-						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1 Admin " + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait2" + "</t>";
+						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1" + "Admin" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait2" + "</t>";
 						[_texta, 0, 0.220, 7, 1,0,txt1Layer] spawn BIS_fnc_dynamicText;
 					}
 					else {
 						txt1Layer = "txt1" call BIS_fnc_rscLayer;
-						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1 Admin " + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait3" + "</t>";
+						_texta = "<t font ='EtelkaMonospaceProBold' align = 'center' size='0.5' color='#ffffff'>" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait1" + "Admin" + localize "STR_TRGM2_TRGMInitPlayerLocal_PleaseWait3" + "</t>";
 						[_texta, 0, 0.220, 7, 1,0,txt1Layer] spawn BIS_fnc_dynamicText;
 					};
 					txt5Layer = "txt5" call BIS_fnc_rscLayer;
