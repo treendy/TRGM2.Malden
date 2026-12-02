@@ -34,8 +34,14 @@ if (count _r == 0) then { _r = ["leaders","autoriflemen","grenadiers","atsoldier
 if (count _r == 0) exitWith { diag_log format ["TRGM2 factions: %1 has no riflemen, keeping defaults", _faction]; };
 _data set ["riflemen", _r];
 
-sRifleman = selectRandom _r;
-sTeamleader = [["leaders","officers","riflemen"], sTeamleader] call _fnc_one;
+//prefer a class actually called rifleman (patrols are mostly made of sRifleman), otherwise leave out
+//special forces / JTAC / recon variants so the basic patrol is regular troops
+private _plain = _r select {"rifleman" in toLower _x};
+if (count _plain == 0) then { _plain = _r select { private _c = toLower _x; ({_x in _c} count ["jtac","_v_","recon","_sf","ctrg","viper","urban","soldieru"]) == 0 }; };
+sRifleman = selectRandom ([_r, _plain] select (count _plain > 0));
+private _tl = ["leaders","officers","riflemen"] call _fnc_list;
+private _tlNamed = _tl select { private _c = toLower _x; ({_x in _c} count ["squadleader","teamleader","_sl","_tl","sergeant","leader"]) > 0 };
+if (count _tl > 0) then { sTeamleader = selectRandom ([_tl, _tlNamed] select (count _tlNamed > 0)); };
 sATMan = [["atsoldiers","riflemen"], sATMan] call _fnc_one;
 sAAMan = [["aasoldiers","atsoldiers","riflemen"], sAAMan] call _fnc_one;
 sAmmobearer = [["ammobearers","riflemen"], sAmmobearer] call _fnc_one;

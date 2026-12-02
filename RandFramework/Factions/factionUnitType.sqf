@@ -59,7 +59,7 @@ switch (_icon) do {
 			if (["anti-tank","rpg","launcher","javelin","maaws","smaw"] call _fnc_has || {["at","lat","hat","mat"] call _fnc_token}) exitWith { "atsoldiers" };
 			if (["anti-air","stinger","igla","strela"] call _fnc_has || {["aa"] call _fnc_token}) exitWith { "aasoldiers" };
 			if (["grenadier"] call _fnc_has || {["gl"] call _fnc_token}) exitWith { "grenadiers" };
-			if (["scout","sniper","marksman","ghillie","sharpshooter"] call _fnc_has) exitWith { "snipers" };
+			if (["scout","sniper","spotter","marksman","ghillie","sharpshooter"] call _fnc_has) exitWith { "snipers" };
 			if (["machinegunner","machine gunner","autorifleman","automatic rifleman"] call _fnc_has || {["ar","mg"] call _fnc_token}) exitWith { "autoriflemen" };
 			if (["squad leader","squadleader","team leader","teamleader","commander"] call _fnc_has || {["tl","sl"] call _fnc_token}) exitWith { "leaders" };
 			"riflemen"

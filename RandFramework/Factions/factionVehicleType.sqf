@@ -40,7 +40,7 @@ call {
 			if (getNumber (_cfg >> "transportAmmo") > 0) exitWith { "ammotrucks" };
 			if (getNumber (_cfg >> "attendant") == 1) exitWith { "medicaltrucks" };
 			if (getNumber (_cfg >> "transportRepair") > 0) exitWith { "repairtrucks" };
-			"apcs"
+			"trucks" //unarmed tracked carrier (e.g. M113 supply): transport, not a fighting APC
 		};
 		//editor category first: mod tanks often have rider seats, so seats alone would call them APCs
 		if ("tank" in _cat) exitWith { "tanks" };
